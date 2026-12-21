@@ -1,9 +1,13 @@
-# Builds Prism's Windows installers (.msi and .exe) from this branch on GitHub's Windows runner.
+# Builds Prism's Windows installers (.msi and .exe) from this branch on GitHub's Windows runner, and, when
+# .github/windows-release.txt names a tag, publishes them as that release (notes from .github/windows-release.md).
 name: Windows build
 
 on:
   push:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   windows:
@@ -26,3 +30,16 @@ jobs:
             desktop/build/compose/binaries/main/msi/*.msi
             desktop/build/compose/binaries/main/exe/*.exe
           if-no-files-found: error
+      - name: Publish the release
+        if: hashFiles('.github/windows-release.txt') != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(head -1 .github/windows-release.txt | tr -d '\r')
+          title=$(sed -n 2p .github/windows-release.txt | tr -d '\r')
+          mkdir up
+          for f in desktop/build/compose/binaries/main/msi/*.msi desktop/build/compose/binaries/main/exe/*.exe; do
+            ext=${f##*.}; cp "$f" "up/Prism-${tag#win-}-windows-x64.$ext"
+          done
+          gh release create "$tag" up/* --target "$GITHUB_SHA" --title "$title" -F .github/windows-release.md --latest
