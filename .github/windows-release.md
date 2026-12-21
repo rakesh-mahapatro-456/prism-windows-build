@@ -1,4 +1,4 @@
-Unofficial Windows build of [Prism](https://github.com/Yigder/Prism) 1.9.0, built by GitHub Actions from the `mac-port` branch of [this fork](https://github.com/rakesh-mahapatro-456/Prism/tree/mac-port) (commit a3ea5581). Not made or supported by the Prism author.
+Unofficial Windows build of [Prism](https://github.com/Yigder/Prism) 1.9.0, built by GitHub Actions from the `mac-port` branch of [this fork](https://github.com/rakesh-mahapatro-456/Prism/tree/mac-port) (commit e2f9328d). Not made or supported by the Prism author.
 
 **Credit:** Prism, all of its features and its design are the work of [Yigder](https://github.com/Yigder) and the Prism contributors. For the app itself, see the [original project](https://github.com/Yigder/Prism).
 
@@ -9,6 +9,7 @@ Unofficial Windows build of [Prism](https://github.com/Yigder/Prism) 1.9.0, buil
 The installer is not signed, so Windows may say "Windows protected your PC": click **More info**, then **Run anyway**. Allow Prism on private networks when the firewall asks (pairing with the phone needs it).
 
 ### New in this build
+- In the full-window view the canvas fills the screen (it moved inside the cover's square, like a see-through box)
 - Canvas loops stay sharp: a music video offered at 720p/1080p only at 60 fps no longer drops to 480p
 - Songs that got "no video" before the Japanese title matching are looked up again once
 - The installer now carries its own build number (1.9.4), so this and later builds replace the installed one properly
